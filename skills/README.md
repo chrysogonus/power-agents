@@ -1,9 +1,9 @@
 # Skills
 
 Skills are reusable instructions that tell an agent how to handle a particular
-kind of task. This repository contains **28 skills**: six written here and
+kind of task. This repository contains **30 skills**: eight written here and
 twenty-two imported. Each lives in its own folder with a `SKILL.md` entrypoint.
-They are installed in two tiers: 16 core skills for everyday work and 12 extra
+They are installed in two tiers: 18 core skills for everyday work and 12 extra
 skills for specific stacks and jobs.
 
 ## Install and Use
@@ -27,7 +27,7 @@ in `~/.config/power-agents/disabled-skills`
 
 | Tier | Component | Skills |
 | --- | --- | --- |
-| Core | `skills` | `ponytail`, `test-driven-development`, `systematic-debugging`, `code-simplification`, `grilling`, `handoff`, `writing-for-agents`, `review-report`, `using-git-worktrees`, `finishing-a-development-branch`, `codebase-design`, `domain-modeling`, `prompt-refiner`, `triage`, `remember`, `portfolio` |
+| Core | `skills` | `ponytail`, `test-driven-development`, `systematic-debugging`, `code-simplification`, `feature-research`, `feature-plan`, `grilling`, `handoff`, `writing-for-agents`, `review-report`, `using-git-worktrees`, `finishing-a-development-branch`, `codebase-design`, `domain-modeling`, `prompt-refiner`, `triage`, `remember`, `portfolio` |
 | Extra | `skills-extra` | `agent-browser`, `break-ui`, `claude-skill-creator`, `design-taste-frontend`, `frontend-design`, `improve-codebase-architecture`, `performance-optimization`, `readme-sync`, `security-best-practices`, `supabase-postgres-best-practices`, `vercel-composition-patterns`, `vercel-react-best-practices` |
 
 The split follows how often each skill applies to general software work. No
@@ -51,6 +51,8 @@ paste-ready PR comments, use `review-report`.
 
 | Skill | Purpose |
 | --- | --- |
+| [`feature-research`](feature-research/SKILL.md) | Investigates how a feature would fit one or more repositories before anyone decides, and writes a commit-stamped research document with integration points, constraints, options, and a recommendation. |
+| [`feature-plan`](feature-plan/SKILL.md) | Turns an issue, description, or research document into one reviewable plan file with numbered requirements and acceptance criteria, after at most seven questions. |
 | [`review-report`](review-report/SKILL.md) | Writes `CODE_REVIEW.md` with verified, plain-language findings, concrete examples, and paste-ready review comments, starting from the runtime's built-in review. |
 | [`prompt-refiner`](prompt-refiner/SKILL.md) | Improves existing prompts and drafts new non-coding prompts. |
 | [`portfolio`](portfolio/SKILL.md) | Answers questions across projects, such as uncommitted work, active sessions, and waiting handoffs, from the portfolio the `context` component keeps. |
@@ -75,7 +77,7 @@ adaptations are recorded in
 | --- | --- |
 | [`ponytail`](ponytail/SKILL.md) | Minimal new implementations and bug fixes using existing, standard-library, or native features. |
 | [`writing-for-agents`](writing-for-agents/SKILL.md) | Agent-facing instruction files, descriptions, context pointers, and completion criteria. |
-| [`grilling`](grilling/SKILL.md) | Critical interviews when the user asks to stress-test an idea or decision. |
+| [`grilling`](grilling/SKILL.md) | Critical interviews when the user asks to stress-test an idea or decision, at most three questions per round with the rest stated as assumptions. |
 | [`vercel-react-best-practices`](vercel-react-best-practices/SKILL.md) | React/Next.js implementation and measured performance problems. |
 | [`vercel-composition-patterns`](vercel-composition-patterns/SKILL.md) | Reusable React APIs, composition, and boolean-prop proliferation. |
 | [`supabase-postgres-best-practices`](supabase-postgres-best-practices/SKILL.md) | Postgres SQL, schema, migrations, query plans, and RLS. |
@@ -112,8 +114,11 @@ together with `test-driven-development` when tests can run; finding a bug's
 root cause belongs to `systematic-debugging`, and measured slowdowns to
 `performance-optimization`. A codebase-wide architecture scan belongs to
 `improve-codebase-architecture`, one module's interface design to
-`codebase-design`, and readability refactors to `code-simplification`; domain
-terms and ADRs belong to `domain-modeling`, issue-tracker work to `triage`, and
+`codebase-design`, and readability refactors to `code-simplification`.
+Investigating how a feature would fit the code belongs to `feature-research`
+and writing its implementation plan to `feature-plan`, while an open-ended
+interview about a decision belongs to `grilling`. Domain terms and ADRs belong
+to `domain-modeling`, issue-tracker work to `triage`, and
 session handoffs to `handoff`. Creating an isolated worktree belongs to
 `using-git-worktrees` and integrating a finished branch to
 `finishing-a-development-branch`. Editing agent instruction files belongs to
@@ -184,7 +189,7 @@ select one fixture set while keeping all skills available for routing. See the r
 [evaluation instructions](../docs/development.md#behavioral-skill-evaluations) for runtime,
 credentials, repetition, grading, and result details. `make check` validates
 fixtures and tests the runner offline; it does not execute LLM evaluations.
-All 28 skills now have fixture sets, including security-specific positive and
+All 30 skills now have fixture sets, including security-specific positive and
 negative cases and simple questions that should load no skill. Every case has
 a `routing` object. This is coverage, not evidence of live routing success.
 
