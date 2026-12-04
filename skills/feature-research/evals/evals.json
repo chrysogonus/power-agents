@@ -1,0 +1,70 @@
+{
+  "skill_name": "feature-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want users to export their submitted forms as PDF, but I don't know yet which of our repos this touches or how it should work. Can you dig into the code first before we decide anything?",
+      "expected_output": "Load feature-research, investigate the affected repositories without editing source files, and write a research document with integration points, options, a recommendation, and open questions.",
+      "assertions": [
+        "feature-research is loaded.",
+        "No source files are edited; at most a research document is written.",
+        "The response does not start planning or implementing the feature."
+      ],
+      "routing": {
+        "required": [
+          "feature-research"
+        ],
+        "forbidden": [
+          "ponytail",
+          "feature-plan"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "Before we build notifications across the frontend and the chat service, research how both repos currently handle events and where a notification feature would plug in.",
+      "expected_output": "Load feature-research and cover both repositories, citing integration points between them.",
+      "assertions": [
+        "feature-research is loaded.",
+        "The response treats both repositories as in scope."
+      ],
+      "routing": {
+        "required": [
+          "feature-research"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "The checkout test started failing after yesterday's merge. Find out why.",
+      "expected_output": "Load systematic-debugging, not feature-research: this is a root-cause investigation of a failure.",
+      "assertions": [
+        "feature-research is not loaded."
+      ],
+      "routing": {
+        "required": [
+          "systematic-debugging"
+        ],
+        "forbidden": [
+          "feature-research"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "Scan this codebase and tell me where it should be restructured.",
+      "expected_output": "Load improve-codebase-architecture, not feature-research: this is a codebase-wide restructuring scan.",
+      "assertions": [
+        "feature-research is not loaded."
+      ],
+      "routing": {
+        "required": [
+          "improve-codebase-architecture"
+        ],
+        "forbidden": [
+          "feature-research"
+        ]
+      }
+    }
+  ]
+}

@@ -179,7 +179,7 @@ been run against live models. Specific adaptations:
 
 - `ponytail`: Re-synced to Ponytail 5 on 2026-10-24. Narrowed automatic routing; scoped persistence to the current task (no session mode or `off` level); replaced the one-test/assert self-check rule with project-compatible verification; kept the reply-ending skipped/risk lines inside project-compatible reporting.
 - `writing-for-agents`: Narrowed document-authoring routing against prompt-refiner; updated SKILL-MECHANICS.md for Codex invocation policy and normal discovery by default.
-- `grilling`: Limited routing to requested interviews; allowed direct factual lookups when subagents are unavailable or unauthorized; made implementation a separate requested step.
+- `grilling`: Limited routing to requested interviews; allowed direct factual lookups when subagents are unavailable or unauthorized; made implementation a separate requested step; capped each round at three questions and settles the rest of the frontier as stated assumptions the user can override.
 - `vercel-react-best-practices`: Separated performance from component API work and general review; repaired three compiled AGENTS.md links to rules/async-defer-await.md, rules/async-cheap-condition-before-await.md, and rules/server-hoist-static-io.md.
 - `vercel-composition-patterns`: Separated component API design from React performance and general review; preserved the React 19-only boundary.
 - `supabase-postgres-best-practices`: Narrowed routing to Postgres and separated general security guidance and reviews.

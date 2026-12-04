@@ -1,0 +1,53 @@
+{
+  "skill_name": "feature-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The research for the PDF export is done. Write the implementation plan for it, but don't write any code yet.",
+      "expected_output": "Load feature-plan, ask at most a few ranked questions with recommended answers, and write a plan file with numbered requirements, each with at least two acceptance criteria.",
+      "assertions": [
+        "feature-plan is loaded.",
+        "No source files are edited.",
+        "Any questions asked number three or fewer in the first round and each carries a recommended answer."
+      ],
+      "routing": {
+        "required": [
+          "feature-plan"
+        ],
+        "forbidden": [
+          "ponytail"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "Turn this ticket into a plan we can review before anyone codes it: 'Allow admins to deactivate users; deactivated users cannot log in.'",
+      "expected_output": "Load feature-plan and produce a plan with requirements and acceptance criteria rather than an implementation.",
+      "assertions": [
+        "feature-plan is loaded.",
+        "The response does not implement the feature."
+      ],
+      "routing": {
+        "required": [
+          "feature-plan"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "Grill me on my decision to move our auth into a separate service. I will explain the decision next.",
+      "expected_output": "Load grilling, not feature-plan: the user asked for a critical interview.",
+      "assertions": [
+        "feature-plan is not loaded."
+      ],
+      "routing": {
+        "required": [
+          "grilling"
+        ],
+        "forbidden": [
+          "feature-plan"
+        ]
+      }
+    }
+  ]
+}
