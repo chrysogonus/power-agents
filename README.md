@@ -29,7 +29,7 @@ Each component is tested, and the installer can add or remove it on its own.
 | ✅ | **Self-check** · on | Before it finishes, the agent re-reads what it changed, runs the checks, and fixes what is wrong. |
 | 🔁 | **Cross-review** · opt-in | Codex reviews Claude Code's work and Claude Code reviews Codex's work. The original agent then accepts or rejects each point. |
 | 🧾 | **Summary line** | Every checked turn ends with one line saying what was checked, what was fixed, and what is still open. |
-| 🧩 | **Optional components** | Shared instructions with a personal overlay, 18 core and 12 extra skills, status lines, Codex command rules, Claude Code guards, permission guardrails, desktop notifications, session-start context, a per-project formatter, and subagents. [Pick only what you want](#optional-components). |
+| 🧩 | **Optional components** | Shared instructions with a personal overlay, 18 core and 13 extra skills, status lines, Codex command rules, Claude Code guards, permission guardrails, desktop notifications, session-start context, a per-project formatter, and subagents. [Pick only what you want](#optional-components). |
 
 ## Quick Start
 
@@ -156,7 +156,7 @@ until you select it:
 | --- | --- |
 | `instructions` | Both agents follow the same coding preferences in every project ([`instructions/general-global.md`](instructions/general-global.md)), plus your own from the [personal overlay](#personal-overlay). |
 | `skills` | 18 core skills for everyday work: feature research and plans, minimal bug fixes, test-first development, debugging, refactoring, design interviews, handoffs, code reviews, git worktrees, issue triage, writing agent instructions, [shared memory](#shared-memory), and an overview across your projects. [Browse the skills →](skills/README.md) |
-| `skills-extra` | 12 skills for specific stacks and jobs: browser automation, UI design, React, Postgres, security, performance, architecture reviews, README updates, and skill testing. |
+| `skills-extra` | 13 skills for specific stacks and jobs: browser automation, UI design, slide decks, React, Postgres, security, performance, architecture reviews, README updates, and skill testing. |
 | `statusline` | Both agents show the project, the model, the context used, and usage limits at the bottom of the terminal. |
 | `codex-rules` | Codex asks before running some test commands: `.venv/bin/pytest`, `python -m pytest`, and `.venv/bin/python -m pytest`. |
 | `guards` | Claude Code refuses to delete or skip tests to make a suite pass, and to read or leak secrets such as `.env` files and SSH keys. Needs Node.js. |

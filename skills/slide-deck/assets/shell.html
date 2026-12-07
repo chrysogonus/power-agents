@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+@font-face {
+  font-family: "Inter";
+  src: url(data:font/woff2;base64,{{FONT}}) format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+:root {
+  --ground: #f7f7f5;
+  --step: #ecedee;
+  --ink: #16181d;
+  --grey: #5f6670;
+  --quiet: #c4c8ce;
+  --accent: #1b4e9b;
+  --on-accent: #ffffff;
+  --ok: #1e7a4c;
+  --warn: #9a6200;
+  --risk: #b42318;
+  --scale: 1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--ground); }
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--ink);
+  font-feature-settings: "cv11", "ss03";
+  overflow: hidden;
+}
+.deck {
+  position: fixed; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--scale));
+}
+.slide {
+  position: absolute; inset: 0;
+  display: none; flex-direction: column;
+  padding: 112px 140px 120px;
+  background: var(--ground);
+}
+.slide.active { display: flex; }
+.slide > h1, .slide > h2 {
+  font-size: 60px; line-height: 1.12; font-weight: 650;
+  letter-spacing: -0.018em; max-width: 1560px; text-wrap: balance;
+}
+.body {
+  flex: 1; min-height: 0; margin-top: 72px; padding-bottom: 40px;
+  display: flex; flex-direction: column; justify-content: center; gap: 40px;
+}
+/* Text never shrinks, so too much of it shows up as overflow; pictures scale down instead. */
+.body > * { flex-shrink: 0; }
+.body > figure, .body > .shot { flex-shrink: 1; }
+p, li { font-size: 34px; line-height: 1.4; max-width: 1180px; }
+ul, ol { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+ul li { padding-left: 44px; position: relative; }
+ul li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em;
+  width: 16px; height: 4px; background: var(--accent);
+}
+strong { font-weight: 650; }
+.quiet { color: var(--grey); }
+.source { font-size: 24px; color: var(--grey); margin-top: auto; }
+figure { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+figure img, figure svg { flex: 1; min-height: 0; width: 100%; object-fit: contain; object-position: left center; }
+figcaption { font-size: 26px; color: var(--grey); }
+svg text { font-family: "Inter", system-ui, sans-serif; fill: var(--ink); }
+svg .bar { fill: var(--quiet); }
+svg .bar.accent { fill: var(--accent); }
+svg .box { fill: var(--step); }
+svg .box.accent { fill: var(--accent); }
+svg .box.accent + text, svg text.on-accent { fill: var(--on-accent); }
+svg .link { stroke: var(--grey); stroke-width: 4; fill: none; }
+svg .muted { fill: var(--grey); }
+table { border-collapse: collapse; font-size: 30px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 650; padding: 18px 40px 18px 0; }
+td { padding: 18px 40px 18px 0; }
+tbody tr:nth-child(odd) { background: var(--step); }
+tbody td:first-child { padding-left: 20px; }
+thead th:first-child { padding-left: 20px; }
+.status { font-weight: 650; }
+.status.ok { color: var(--ok); }
+.status.warn { color: var(--warn); }
+.status.risk { color: var(--risk); }
+.shot { position: relative; align-self: flex-start; max-height: 100%; }
+.shot img { display: block; max-width: 100%; max-height: 100%; }
+.spot {
+  position: absolute; border: 6px solid var(--accent); border-radius: 12px;
+}
+
+/* Layouts */
+.title { justify-content: center; }
+.title > h1 { font-size: 88px; line-height: 1.04; max-width: 1500px; }
+.title .body { flex: 0; margin-top: 48px; }
+.title p { font-size: 32px; color: var(--grey); }
+.statement { justify-content: center; }
+.statement > h2 { font-size: 80px; line-height: 1.08; max-width: 1450px; }
+.statement .body { flex: 0; margin-top: 48px; }
+.number .body { justify-content: center; gap: 24px; }
+.number .figure {
+  font-size: 260px; line-height: 0.9; font-weight: 700; color: var(--accent);
+  letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+}
+.number .figure small { font-size: 0.4em; letter-spacing: 0; }
+.split .body { display: grid; grid-template-columns: 5fr 7fr; gap: 96px; align-items: center; }
+.split figure { height: 100%; }
+.compare .body { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-content: center; }
+.compare .side { display: flex; flex-direction: column; gap: 28px; min-height: 0; }
+.compare h3 { font-size: 34px; font-weight: 650; color: var(--grey); }
+.compare .side.after h3 { color: var(--accent); }
+.steps ol { flex-direction: row; gap: 56px; counter-reset: step; }
+.steps ol li { flex: 1; counter-increment: step; font-size: 30px; }
+.steps ol li::before {
+  content: counter(step); display: block; margin-bottom: 20px;
+  font-size: 72px; font-weight: 700; line-height: 1; color: var(--accent);
+}
+.ask { background: var(--accent); color: var(--on-accent); justify-content: center; }
+.ask > h2 { font-size: 72px; max-width: 1450px; }
+.ask .body { flex: 0; margin-top: 56px; }
+.ask p, .ask li { font-size: 38px; }
+.ask ul li::before { background: var(--on-accent); }
+.appendix > h2 { font-size: 48px; }
+.appendix p, .appendix li { font-size: 28px; }
+
+.num {
+  position: absolute; right: 64px; bottom: 48px;
+  font-size: 24px; color: var(--grey); font-variant-numeric: tabular-nums;
+}
+.ask .num { color: var(--on-accent); }
+aside.notes { display: none; }
+#notes {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 40vh; overflow: auto; padding: 24px 32px;
+  background: var(--ink); color: #f2f3f5; font-size: 20px; line-height: 1.5;
+}
+body.show-notes #notes { display: block; }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; }
+  .deck { position: static; transform: none; }
+  .slide { position: relative; display: flex; width: 1920px; height: 1080px; break-after: page; }
+  #notes { display: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+{{SLIDES}}
+</main>
+<div id="notes" aria-live="polite"></div>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const notes = document.getElementById("notes");
+  let current = 0;
+
+  // Number the main slides and the appendix (A1, A2) separately; the title slide stays clean.
+  let main = 0, extra = 0;
+  for (const slide of slides) {
+    const appendix = slide.classList.contains("appendix");
+    const label = appendix ? "A" + ++extra : String(++main);
+    if (slide.classList.contains("title")) continue;
+    const num = document.createElement("span");
+    num.className = "num";
+    num.textContent = label;
+    slide.append(num);
+  }
+
+  function fit() {
+    const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.documentElement.style.setProperty("--scale", scale);
+  }
+
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+    const aside = slides[current].querySelector("aside.notes");
+    notes.innerHTML = aside ? aside.innerHTML : "";
+    history.replaceState(null, "", "#" + (current + 1));
+  }
+
+  function fromHash() {
+    const n = parseInt(location.hash.slice(1), 10);
+    return Number.isFinite(n) ? n - 1 : 0;
+  }
+
+  document.addEventListener("keydown", (event) => {
+    const key = event.key;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(key)) show(current + 1);
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(key)) show(current - 1);
+    else if (key === "Home") show(0);
+    else if (key === "End") show(slides.length - 1);
+    else if (key === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (key === "n") document.body.classList.toggle("show-notes");
+    else return;
+    event.preventDefault();
+  });
+  addEventListener("resize", fit);
+  addEventListener("hashchange", () => show(fromHash()));
+  fit();
+  show(fromHash());
+
+  // ?check: measure every slide at full size and report problems for deck.py.
+  if (new URLSearchParams(location.search).has("check")) {
+    document.fonts.ready.then(() => {
+      document.documentElement.style.setProperty("--scale", 1);
+      const problems = [];
+      slides.forEach((slide, i) => {
+        show(i);
+        const box = slide.getBoundingClientRect();
+        const report = (rule, detail) => problems.push({ slide: i + 1, rule, detail });
+        const nodes = [...slide.querySelectorAll("*")].filter((el) => !el.closest("aside.notes") && !el.classList.contains("num"));
+        const outside = nodes.find((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width && r.height && (r.bottom > box.bottom - 56 || r.right > box.right - 56);
+        });
+        if (outside) report("overflow", "<" + outside.tagName.toLowerCase() + "> runs past the slide edge");
+        const headline = slide.querySelector(":scope > h1, :scope > h2");
+        if (headline) {
+          const lines = Math.round(headline.getBoundingClientRect().height / parseFloat(getComputedStyle(headline).lineHeight));
+          if (lines > 2) report("headline", "headline wraps to " + lines + " lines");
+        }
+        for (const el of nodes) {
+          const text = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+          if (!text) continue;
+          const size = el instanceof SVGElement
+            ? el.getBoundingClientRect().height / 1.2
+            : parseFloat(getComputedStyle(el).fontSize);
+          if (size < 23.5) {
+            report("size", "text \"" + el.textContent.trim().slice(0, 30) + "\" renders at " + Math.round(size) + "px");
+            break;
+          }
+        }
+      });
+      show(0);
+      document.body.setAttribute("data-check", JSON.stringify(problems));
+    });
+  }
+})();
+</script>
+</body>
+</html>

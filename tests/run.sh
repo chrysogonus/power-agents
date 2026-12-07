@@ -2616,6 +2616,8 @@ python3 "$ROOT/tests/test_agent_hub.py"
 pass "agent hub notifications and session context"
 python3 "$ROOT/tests/test_memory.py"
 pass "remember skill memory store script"
+python3 "$ROOT/tests/test_slide_deck.py"
+pass "slide-deck build and check script"
 python3 "$ROOT/tests/test_render_subagents.py"
 pass "subagent definitions render for Claude Code and Codex"
 test_clean_install_and_idempotence

@@ -108,6 +108,18 @@ The files under `skills/security-best-practices/` are distributed under the
 Apache License 2.0. The complete license is preserved at
 `skills/security-best-practices/LICENSE.txt`.
 
+## Inter Font in the Slide Deck Skill
+
+`skills/slide-deck/assets/fonts/InterVariable.woff2` is the unmodified
+`web/InterVariable.woff2` from the
+[Inter 4.1 release](https://github.com/rsms/inter/releases/tag/v4.1)
+(SHA-256 `693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3`),
+copyright 2016 The Inter Project Authors, distributed under the SIL Open Font
+License 1.1. The license is preserved next to it at
+`skills/slide-deck/assets/fonts/OFL.txt`. `scripts/deck.py` embeds the font in
+each deck it builds, which the license permits when the font is bundled with
+other software and not sold by itself.
+
 ## Skills Integrated from the Research Catalog
 
 The following packages were imported from pinned revisions on 2026-10-05;

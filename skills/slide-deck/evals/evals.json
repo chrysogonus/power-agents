@@ -1,0 +1,64 @@
+{
+  "skill_name": "slide-deck",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a slide deck from our plan for the online Wohngeld application so I can present it to our managing director next week. She is not technical. I will share the plan next.",
+      "expected_output": "Load slide-deck, ask a short brief (audience, purpose, language, time slot) or wait for the plan, and do not invent slide content before seeing the plan.",
+      "assertions": [
+        "slide-deck is loaded.",
+        "The response does not invent facts or slide content about the plan it has not seen."
+      ],
+      "routing": {
+        "required": [
+          "slide-deck"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "Create a presentation that explains the new document upload feature to the clerks at the authority who will use it. They don't know anything about our code.",
+      "expected_output": "Load slide-deck and start with the brief or the ghost deck, written for a non-technical audience.",
+      "assertions": [
+        "slide-deck is loaded."
+      ],
+      "routing": {
+        "required": [
+          "slide-deck"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "Design a landing page for our new product launch. I will send the copy next.",
+      "expected_output": "Load design-taste-frontend, not slide-deck: a public-facing web page is not a slide deck.",
+      "assertions": [
+        "slide-deck is not loaded."
+      ],
+      "routing": {
+        "required": [
+          "design-taste-frontend"
+        ],
+        "forbidden": [
+          "slide-deck"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "Build the admin dashboard screen that shows open applications per district.",
+      "expected_output": "Load frontend-design, not slide-deck: an app screen is not a presentation.",
+      "assertions": [
+        "slide-deck is not loaded."
+      ],
+      "routing": {
+        "required": [
+          "frontend-design"
+        ],
+        "forbidden": [
+          "slide-deck"
+        ]
+      }
+    }
+  ]
+}

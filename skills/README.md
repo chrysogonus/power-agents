@@ -1,9 +1,9 @@
 # Skills
 
 Skills are reusable instructions that tell an agent how to handle a particular
-kind of task. This repository contains **30 skills**: eight written here and
+kind of task. This repository contains **31 skills**: nine written here and
 twenty-two imported. Each lives in its own folder with a `SKILL.md` entrypoint.
-They are installed in two tiers: 18 core skills for everyday work and 12 extra
+They are installed in two tiers: 18 core skills for everyday work and 13 extra
 skills for specific stacks and jobs.
 
 ## Install and Use
@@ -28,7 +28,7 @@ in `~/.config/power-agents/disabled-skills`
 | Tier | Component | Skills |
 | --- | --- | --- |
 | Core | `skills` | `ponytail`, `test-driven-development`, `systematic-debugging`, `code-simplification`, `feature-research`, `feature-plan`, `grilling`, `handoff`, `writing-for-agents`, `review-report`, `using-git-worktrees`, `finishing-a-development-branch`, `codebase-design`, `domain-modeling`, `prompt-refiner`, `triage`, `remember`, `portfolio` |
-| Extra | `skills-extra` | `agent-browser`, `break-ui`, `claude-skill-creator`, `design-taste-frontend`, `frontend-design`, `improve-codebase-architecture`, `performance-optimization`, `readme-sync`, `security-best-practices`, `supabase-postgres-best-practices`, `vercel-composition-patterns`, `vercel-react-best-practices` |
+| Extra | `skills-extra` | `agent-browser`, `break-ui`, `claude-skill-creator`, `design-taste-frontend`, `frontend-design`, `improve-codebase-architecture`, `performance-optimization`, `readme-sync`, `security-best-practices`, `slide-deck`, `supabase-postgres-best-practices`, `vercel-composition-patterns`, `vercel-react-best-practices` |
 
 The split follows how often each skill applies to general software work. No
 skill has been dropped; routing evaluations will decide that.
@@ -58,6 +58,7 @@ paste-ready PR comments, use `review-report`.
 | [`portfolio`](portfolio/SKILL.md) | Answers questions across projects, such as uncommitted work, active sessions, and waiting handoffs, from the portfolio the `context` component keeps. |
 | [`remember`](remember/SKILL.md) | Saves, updates, and forgets facts that hold across projects in the shared memory store, `~/.agents/memory`, with a script that records the source and commits to a local git repository. |
 | [`security-best-practices`](security-best-practices/SKILL.md) | Provides explicitly requested security reviews and guidance for Python, JavaScript/TypeScript, and Go. |
+| [`slide-deck`](slide-deck/SKILL.md) | Turns a plan, a feature, or a repository into a self-contained HTML slide deck for a non-technical audience: brief, headline outline for approval, one claim and one piece of evidence per slide, speaker notes, and a build script that embeds the font and images and checks every slide in headless Chrome. |
 | [`readme-sync`](readme-sync/SKILL.md) | Creates or updates the root `README.md` from the current codebase, keeping accurate sections and checking commands against project files. |
 
 `security-best-practices` is adapted from a pinned
@@ -106,7 +107,8 @@ Ponytail applies to its current task and does not install session hooks.
 
 General code reviews use the built-in review / `review-report` boundary below.
 Design work belongs to `frontend-design`, except public-facing web pages, which
-belong to `design-taste-frontend`; content stress-testing to `break-ui`; driving a
+belong to `design-taste-frontend`, and presentations for non-technical
+audiences, which belong to `slide-deck`; content stress-testing to `break-ui`; driving a
 real browser to `agent-browser`;
 React performance to `vercel-react-best-practices`; component API design to
 `vercel-composition-patterns`. New behavior and bug fixes use `ponytail`
@@ -189,7 +191,7 @@ select one fixture set while keeping all skills available for routing. See the r
 [evaluation instructions](../docs/development.md#behavioral-skill-evaluations) for runtime,
 credentials, repetition, grading, and result details. `make check` validates
 fixtures and tests the runner offline; it does not execute LLM evaluations.
-All 30 skills now have fixture sets, including security-specific positive and
+All 31 skills now have fixture sets, including security-specific positive and
 negative cases and simple questions that should load no skill. Every case has
 a `routing` object. This is coverage, not evidence of live routing success.
 

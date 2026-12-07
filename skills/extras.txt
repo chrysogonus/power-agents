@@ -9,6 +9,7 @@ improve-codebase-architecture
 performance-optimization
 readme-sync
 security-best-practices
+slide-deck
 supabase-postgres-best-practices
 vercel-composition-patterns
 vercel-react-best-practices
